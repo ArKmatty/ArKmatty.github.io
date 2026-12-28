@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArKmatty: projects and about me</title>
+<meta name="description" content="ArKmatty's projects: a Hearthstone Battlegrounds leaderboard, a western roguelite and a Pinterest board downloader.">
+<link rel="icon" href="assets/avatar.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a href="#about" class="home"><img src="assets/avatar.png" alt="ArKmatty, home" width="28" height="29"></a>
+  <nav aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="https://ko-fi.com/arkmattydev">Ko-fi</a>
+  </nav>
+</header>
+
+<main>
+  <div class="panel">
+    <section id="about" class="about">
+      <div>
+        <h1>Hi, I'm ArKmatty</h1>
+        <p>I make small things that run in a browser: a live game leaderboard, a western shooter and a Chrome extension.</p>
+      </div>
+      <img src="assets/avatar.png" alt="" width="84" height="87">
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="head">
+        <h2 id="projects-title">My projects</h2>
+        <div class="arrows">
+          <button type="button" data-dir="-1" aria-label="Previous project" aria-controls="track">&lt;</button>
+          <button type="button" data-dir="1" aria-label="Next project" aria-controls="track">&gt;</button>
+        </div>
+      </div>
+      <ul id="track" class="track">
+        <li>
+          <h3>HSBGLdb</h3>
+          <p>Live global leaderboard for Hearthstone Battlegrounds.</p>
+          <span class="lang" style="--dot:#4b8fd4">TypeScript</span>
+          <div class="links"><a href="https://hsbg-ldb.vercel.app">Open site</a><a href="https://github.com/ArKmatty/HSBGLdb">Code</a></div>
+        </li>
+        <li>
+          <h3>noonfire</h3>
+          <p>Top-down western roguelite shooter, in Italian. Plain canvas, no build step.</p>
+          <span class="lang" style="--dot:#f1d65a">JavaScript</span>
+          <div class="links"><a href="https://mezzogiorno-di-fuoco-x4p9g8.freebuff.site">Play it</a><a href="https://github.com/ArKmatty/noonfire">Code</a></div>
+        </li>
+        <li>
+          <h3>pin-moodboard</h3>
+          <p>Chrome extension that downloads a whole Pinterest board in original resolution.</p>
+          <span class="lang" style="--dot:#f1d65a">JavaScript</span>
+          <div class="links"><a href="https://github.com/ArKmatty/pin-moodboard">Code</a></div>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <a class="kofi" href="https://ko-fi.com/arkmattydev"><span class="coin" aria-hidden="true"></span>Support me on Ko-fi</a>
+      <a href="https://github.com/ArKmatty">GitHub</a>
+    </footer>
+  </div>
+</main>
+<div class="hill" aria-hidden="true"></div>
+
+<script>
+const track = document.getElementById('track');
+const [prev, next] = document.querySelectorAll('[data-dir]');
+const sync = () => {
+  prev.disabled = track.scrollLeft < 2;
+  next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 2;
+};
+for (const b of [prev, next]) b.onclick = () =>
+  track.scrollBy({ left: b.dataset.dir * (track.firstElementChild.offsetWidth + 12) });
+track.addEventListener('scroll', sync, { passive: true });
+addEventListener('resize', sync);
+sync();
+</script>
+</body>
+</html>
