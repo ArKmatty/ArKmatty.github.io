@@ -33,24 +33,72 @@ body::before {
   inset: auto 0 0;
   z-index: -1;
   height: max(160px, 17.56vw);
-  background: url(assets/hill.png) 78% bottom / auto 100%;
+  background: url(assets/hill.png) 78% 0 / auto 800% no-repeat;
   image-rendering: pixelated;
+  animation: sway 1.6s steps(8) infinite;
 }
 img { image-rendering: pixelated; }
+
+/* wind: clouds drift, grass bends, leaves blow past */
+.clouds {
+  --w: max(100vw, 177.78vh);
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -2;
+  width: calc(var(--w) * 2);
+  background: url(assets/clouds.png) left center / var(--w) auto repeat-x;
+  image-rendering: pixelated;
+  pointer-events: none;
+  animation: drift 160s linear infinite;
+}
+@keyframes drift { to { transform: translateX(calc(var(--w) * -1)); } }
+@keyframes sway { to { background-position-y: calc(800% / 7); } }
+.wind { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.wind i {
+  position: absolute;
+  left: -16px;
+  top: var(--y);
+  width: 8px;
+  height: 4px;
+  background: #86a453;
+  box-shadow: 4px 4px #557a48;
+  animation: blow var(--t) linear var(--d) infinite backwards;
+}
+.wind i:nth-child(1) { --y: 62%; --t: 9s; --d: 0s; }
+.wind i:nth-child(2) { --y: 74%; --t: 7s; --d: 2.5s; }
+.wind i:nth-child(3) { --y: 38%; --t: 12s; --d: 4s; }
+.wind i:nth-child(4) { --y: 81%; --t: 8s; --d: 5.5s; }
+.wind i:nth-child(5) { --y: 22%; --t: 14s; --d: 1s; }
+.wind i:nth-child(6) { --y: 55%; --t: 10s; --d: 7s; }
+.wind i:nth-child(7) { --y: 88%; --t: 11s; --d: 3.5s; }
+@keyframes blow {
+  25% { translate: 26vw -24px; rotate: 180deg; }
+  50% { translate: 52vw 8px; rotate: 360deg; }
+  75% { translate: 78vw -16px; rotate: 540deg; }
+  100% { translate: 105vw 24px; rotate: 720deg; }
+}
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 .bar {
+  width: min(100% - 32px, 512px);
+  margin: 20px auto 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px max(16px, calc(50% - 440px));
-  background: var(--night);
+  gap: 12px;
+  padding: 8px 16px 8px 8px;
+  background: var(--panel);
+  box-shadow: 0 -4px var(--edge), 0 4px var(--edge), -4px 0 var(--edge), 4px 0 var(--edge), 0 12px 24px rgb(20 16 36 / .3);
 }
-.home { display: flex; }
-nav { display: flex; gap: 24px; }
-nav a, footer > a:last-child { text-decoration: none; padding: 4px 0; color: var(--soft); }
-nav a:hover, footer > a:last-child:hover { color: var(--text); }
+.home { display: flex; align-items: center; gap: 10px; font: 600 18px var(--pixel); font-variant-ligatures: none; text-decoration: none; }
+nav { display: flex; gap: 4px; }
+nav a { padding: 4px 8px; font-size: 15px; text-decoration: none; color: var(--soft); }
+nav a:hover { color: var(--text); background: var(--raised); }
+footer > a:last-child { text-decoration: none; padding: 4px 0; color: var(--soft); }
+footer > a:last-child:hover { color: var(--text); }
 
 main {
   flex: 1;
@@ -149,10 +197,11 @@ footer {
 }
 .kofi:hover { background: #ffd590; }
 .kofi:active { transform: translateY(2px); }
-.coin { width: 14px; height: 14px; background: #ffe27a; box-shadow: 0 0 0 3px #a9672f; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .clouds, .hill { animation: none; }
+  .wind { display: none; }
 }
 @media (min-width: 521px) {
   .track { scroll-behavior: smooth; }
@@ -164,4 +213,11 @@ footer {
   .track li { flex-basis: 86%; }
   .about img { width: 56px; height: 58px; }
   h1 { font-size: 26px; }
+}
+nav a, .home { white-space: nowrap; }
+@media (max-width: 420px) {
+  .bar { padding-right: 8px; }
+  .home { font-size: 16px; gap: 8px; }
+  nav a { padding: 4px 6px; font-size: 14px; }
+  .kofi { font-size: 16px; padding: 10px 12px; }
 }
