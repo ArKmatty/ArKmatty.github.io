@@ -221,3 +221,25 @@ nav a, .home { white-space: nowrap; }
   nav a { padding: 4px 6px; font-size: 14px; }
   .kofi { font-size: 16px; padding: 10px 12px; }
 }
+
+/* large screens: the card grows with the room it has */
+@media (min-width: 1100px) and (min-height: 760px) {
+  .bar, .panel { width: 880px; }
+  .bar { padding: 12px 24px 12px 12px; }
+  .home { font-size: 24px; }
+  nav a { font-size: 18px; padding: 4px 12px; }
+  main { padding-top: 40px; padding-bottom: 96px; }
+  .hill { height: 19.5vw; background-position-x: 0; }
+  .panel { gap: 32px; padding: 32px; }
+  .about { padding: 28px; gap: 32px; }
+  .about p { font-size: 20px; max-width: 34em; margin-top: 12px; }
+  .about > div { flex: 1; }
+  .about img { width: 128px; height: 132px; }
+  h1 { font-size: 48px; }
+  h2 { font-size: 28px; }
+  h3 { font-size: 20px; }
+  .track li { flex-basis: 40%; padding: 20px; gap: 12px; min-height: 200px; }
+  .track p { font-size: 16px; }
+  .lang, .links, footer { font-size: 16px; }
+  .kofi { font-size: 22px; padding: 14px 24px; }
+}
