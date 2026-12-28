@@ -97,8 +97,9 @@ a { color: inherit; }
 nav { display: flex; gap: 4px; }
 nav a { padding: 4px 8px; font-size: 15px; text-decoration: none; color: var(--soft); }
 nav a:hover { color: var(--text); background: var(--raised); }
-footer > a:last-child { text-decoration: none; padding: 4px 0; color: var(--soft); }
-footer > a:last-child:hover { color: var(--text); }
+.social { display: flex; gap: 16px; }
+.social a { text-decoration: none; padding: 4px 0; color: var(--soft); }
+.social a:hover { color: var(--text); }
 
 main {
   flex: 1;
